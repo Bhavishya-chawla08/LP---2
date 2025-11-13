@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participants</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+    <h1>Participants View</h1>
+    <nav>
+        <a href="/participants" class="active">Participants</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+         <h2>Participant List</h2>
+
+         <% if(participants.length === 0) { %>
+            <p>No participants found for this event.</p>
+         <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Event</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% participants.forEach(p => { %>
+                    <tr>
+                        <td><%= p.id %></td>
+                        <td><%= p.name %></td>
+                        <td><%= p.email %></td>
+                        <td><%= p.mobile %></td>
+                        <td><%= p.event_name %></td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+         <% } %>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 EventZone. All rights reserved</p>
+  </footer>
+    
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Event Registration</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <h1>Event Registration Portal</h1>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Register for an Event</h2>
+      <form action="/register" method="POST" class="form-box">
+        <label>Name</label>
+        <input type="text" name="name" required  placeholder="Your Name">
+
+        <label>Email</label>
+        <input type="email" name="email" required placeholder="you@example.com">
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <label>Mobile</label>
+        <input type="tel" name="mobile" required  placeholder="10-digit mobile">
+
+        <button type="submit" class="btn-primary">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Event Portal | All Rights Reserved</p>
+  </footer>
+</body>
+</html>

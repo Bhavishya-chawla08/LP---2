@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - EventZone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <h1>EventZone</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="admin-login.html" class="active">Login</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Login</h2>
+            <form id="loginForm" class="form-box">
+                <label for="username">Username</label>
+                <input type="text" id="name" placeholder="Enter your username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+
+                <button class="btn-primary" type="submit">Login</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy;2025 EventZone. All rights reserved</p>
+    </footer>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit',function (e){
+            e.preventDefault();
+
+            const username = document.getElementById('name').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if(username === "admin" && password === "admin12345"){
+                alert("Login Sucessfull!");
+                window.location.href = "admin-dashboard.html";
+            } else {
+                alert("Inavlid Credentials");
+            }
+        });
+    </script>
+</body>
+</html>

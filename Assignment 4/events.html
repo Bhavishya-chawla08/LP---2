@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <h1>EventZone</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" >Contact</a>
+            <a href="event.html" class="active">Event</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+
+            <div class="search-box">
+                <h2>Search Events</h2>
+            <input type="text" id="searchInput" placeholder="Search events by name, location, or date...">
+            </div>
+
+            <h2>Upcoming Events</h2>
+            <ul id="eventList" class="event-list"></ul>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 EventZone. Explore, Learn, Connect.</p>
+    </footer>
+
+
+    <script>
+        const events = [
+      {
+        name: "Tech Innovation Conference",
+        location: "Pune",
+        date: "2025-12-05",
+        time: "10:00 AM",
+        description: "A conference showcasing emerging technologies and startups."
+      },
+      {
+        name: "AI & Robotics Expo",
+        location: "Mumbai",
+        date: "2025-12-10",
+        time: "11:00 AM",
+        description: "Explore the world of Artificial Intelligence and Robotics."
+      },
+      {
+        name: "Startup Networking Meet",
+        location: "Delhi",
+        date: "2025-12-12",
+        time: "9:00 AM",
+        description: "A great opportunity to connect with startup founders and investors."
+      },
+      {
+        name: "Cyber Security Workshop",
+        location: "Nashik",
+        date: "2025-12-15",
+        time: "2:00 PM",
+        description: "Learn hands-on ethical hacking and security techniques."
+      }
+    ];
+
+    const eventList = document.getElementById('eventList');
+    const searchInput = document.getElementById('searchInput');
+
+    function displayEvents(filteredEvents){
+        eventList.innerHTML = ""; //clearlist
+        if(filteredEvents.length === 0){
+            eventList.innerHTML="<li>No events found.</li>";
+            return;
+        }
+
+        filteredEvents.forEach(event => {
+            const li = document.createElement("li");
+            li.innerHTML = `
+            <strong>${event.name}</strong>  <br>
+               ${event.location} <br>
+               ${event.date} | ${event.time} <br>
+            <em>${event.description}</em>
+            `;
+            eventList.appendChild(li);
+        });
+    }
+
+
+    displayEvents(events);
+
+    searchInput.addEventListener("keyup", function (){
+        const keyword = this.value.toLowerCase();
+        const filtered = events.filter(e =>
+            e.name.toLowerCase().includes(keyword) ||
+            e.location.toLowerCase().includes(keyword) ||
+            e.date.includes(keyword)
+        );
+        displayEvents(filtered);
+    });
+    </script>
+</body>
+</html>

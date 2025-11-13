@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+     <header class="navbar">
+        <h1>EventZone</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="admin-dashboard.html" class="active">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Event Records</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th> 
+                        <th>Date</th> 
+                        <th>Location</th> 
+                        <th>Organizer</th> 
+                        <th>Action</th> 
+                    </tr>
+                </thead>
+                <tbody id="eventTableBody">
+                    <tr>
+                        <td>Tech Conference 2025</td> 
+                        <td>2025-11-15</td> 
+                        <td>Pune</td> 
+                        <td>RentDrive</td> 
+                        <td>
+                            <button class="btn-edit" type="submit" id="editButton" onclick="editEvent(this)">Edit</button>
+                            <button class="btn-delete" type="submit" id="deleteButton" onclick="deleteEvent(this)">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy;2025 EventZone. All rights reserved</p>
+    </footer>
+
+    <script>
+        function editEvent(button){
+            const row = button.parentElement.parentElement;
+            const cells = row.querySelectorAll("td");
+
+            if(button.innerText === "Edit"){
+                for(let i = 0;i<cells.length-1;i++){
+                    const currentText = cells[i].innerText;
+                    cells[i].innerHTML = `<input type='text' value='${currentText}'>`;
+                }
+                button.innerText = "Save";
+                button.style.backgroundColor = "#059669";
+            } else if(button.innerText === "Save"){
+                for(let i = 0;i<cells.length-1;i++){
+                    const newValue = cells[i].querySelector("input").value;
+                    cells[i].innerText = newValue;
+                }
+                button.innerText = "Edit";
+                button.style.backgroundColor = "yellow";
+                alert("Chnages saved sucessfully(UI only)");
+            }
+        }
+
+        function deleteEvent(button){
+            if(confirm("Are you sure you want to delete the event")){
+                const row = button.parentElement.parentElement;
+                row.remove();
+            }
+        }
+    </script>
+    
+</body>
+</html>
